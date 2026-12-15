@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-ink-950 text-slate-200 font-body antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-850/80 border border-ink-700 rounded-2xl backdrop-blur;
+  }
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+      bg-neon-green/10 text-neon-green border border-neon-green/40
+      hover:bg-neon-green/20 hover:shadow-neon-green transition-all duration-200
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+  .btn-cyan {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+      bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/40
+      hover:bg-neon-cyan/20 hover:shadow-neon-cyan transition-all duration-200
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+      bg-neon-amber/10 text-neon-amber border border-neon-amber/40
+      hover:bg-neon-amber/20 hover:shadow-neon-amber transition-all duration-200
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+  .btn-red {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+      bg-neon-red/10 text-neon-red border border-neon-red/40
+      hover:bg-neon-red/20 hover:shadow-neon-red transition-all duration-200
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+  .input-dark {
+    @apply bg-ink-900 border border-ink-600 rounded-xl px-3 py-2 text-sm text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:border-neon-green/60 focus:ring-1 focus:ring-neon-green/40;
+  }
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2742;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3a5e;
+}
+
+/* playing card */
+.playing-card {
+  width: 72px;
+  height: 104px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 8px;
+  font-weight: 700;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+.playing-card:hover {
+  transform: translateY(-6px);
+}
